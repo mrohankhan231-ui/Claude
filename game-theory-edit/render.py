@@ -5,8 +5,11 @@ removal). Each slide switches at the start of its line, per cues.json.
 Any slide image not yet in slides/ gets a plain placeholder card so the
 timing can still be reviewed; drop the real image in and re-run.
 
-    python3 render.py            -> out/game_theory_cod_refusal.mp4
+    python3 render.py               -> out/game_theory_cod_refusal.mp4
+    python3 render.py --target 180  -> out/game_theory_cod_refusal_3m00s.mp4
+                                       (whole edit sped up evenly, pitch kept, to land on 180 s)
 """
+import argparse
 import json
 import subprocess
 from pathlib import Path
@@ -61,7 +64,7 @@ def frame_for(name):
     return out, src is not None
 
 
-def main():
+def main(target=None):
     cfg = json.loads((HERE / "cues.json").read_text())
     fps = cfg["fps"]
     recs = [RECS / r for r in cfg["recordings"]]
@@ -72,7 +75,10 @@ def main():
     ty = cfg["thank_you_ends"]
     end = max(total_audio, offsets[ty["rec"] - 1] + ty["t"] + cfg["hold_after_thank_you"])
 
-    cues = [(c["slide"], offsets[c["rec"] - 1] + c["t"]) for c in cfg["cues"]]
+    # optional even speed-up so the whole edit lands on `target` seconds
+    speed = end / target if target else 1.0
+    end_orig, end = end, end / speed
+    cues = [(c["slide"], (offsets[c["rec"] - 1] + c["t"]) / speed) for c in cfg["cues"]]
     frames = [round(t * fps) for _, t in cues] + [round(end * fps)]
 
     BUILD.mkdir(exist_ok=True)
@@ -89,7 +95,8 @@ def main():
     (BUILD / "slides.txt").write_text("\n".join(lines) + "\n")
 
     OUT.mkdir(exist_ok=True)
-    out = OUT / "game_theory_cod_refusal.mp4"
+    tag = f"_{int(target // 60)}m{int(round(target % 60)):02d}s" if target else ""
+    out = OUT / f"game_theory_cod_refusal{tag}.mp4"
     cmd = ["ffmpeg", "-v", "error", "-y",
            "-f", "concat", "-safe", "0", "-i", str(BUILD / "slides.txt")]
     for r in recs:
@@ -97,7 +104,9 @@ def main():
     n = len(recs)
     afilter = "".join(f"[{i + 1}:a]" for i in range(n)) + f"concat=n={n}:v=0:a=1"
     # pad with silence only if the 2 s hold after "Thank you" runs past the audio
-    afilter += f"[a0];[a0]apad=whole_dur={end:.3f}[a]" if end > total_audio else "[a]"
+    afilter += f"[a0];[a0]apad=whole_dur={end_orig:.3f}[a1]" if end_orig > total_audio else "[a1]"
+    # atempo speeds speech up without changing pitch
+    afilter += f";[a1]atempo={speed:.6f}[a]"
     cmd += ["-filter_complex", afilter, "-map", "0:v", "-map", "[a]",
             # fps + tpad: hold the last slide to the very end (concat demuxer alone drops the tail)
             "-vf", f"fps={fps},tpad=stop_mode=clone:stop_duration=10",
@@ -107,14 +116,16 @@ def main():
             "-t", f"{end:.3f}", "-movflags", "+faststart", str(out)]
     subprocess.run(cmd, check=True)
 
-    (OUT / "cue_sheet.txt").write_text(
+    (OUT / f"cue_sheet{tag}.txt").write_text(
         "Slide changes (mm:ss from start of video)\n" + "\n".join(sheet) +
         f"\n\nTotal length: {int(end // 60)}:{end % 60:05.2f}\n")
     print("\n".join(sheet))
-    print(f"total {end:.2f}s  ->  {out}")
+    print(f"speed {speed:.4f}x  total {end:.2f}s  ->  {out}")
     if missing:
         print("placeholders used for:", ", ".join(missing))
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--target", type=float, help="final length in seconds (speeds the edit up evenly)")
+    main(ap.parse_args().target)

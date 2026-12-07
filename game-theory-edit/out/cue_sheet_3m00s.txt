@@ -1,0 +1,26 @@
+Slide changes (mm:ss from start of video)
+00:00.00  01_title
+00:04.17  02_cod_refusal
+00:09.47  03_nahi_chahiye
+00:13.53  04_who_pays
+00:16.70  05_95_percent
+00:21.67  06_hurt_the_most
+00:30.23  07_free_option
+00:37.33  08_research_question
+00:42.93  09_dataset
+00:51.53  10_sequential_game
+01:03.07  11_dont_ship
+01:05.13  12_ship_accept
+01:09.93  13_ship_refuse
+01:19.60  15_finding1
+01:32.13  16_10x_higher
+01:38.23  17_finding2
+01:52.77  18_finding3
+02:13.83  19_model_holds
+02:16.73  20_who_cancelled
+02:23.90  21_cod_riskiest
+02:33.77  22_dont_remove_cod
+02:42.20  23_serious_buyers
+02:48.90  24_thank_you
+
+Total length: 3:00.00
