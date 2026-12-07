@@ -2,3 +2,5 @@
 recordings/
 out/*.mp4
 build/
+# Title slide carries full name, course and university
+slides/01_title.jpg

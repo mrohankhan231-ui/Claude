@@ -1,9 +1,9 @@
 Slide changes (mm:ss from start of video)
-00:00.00  01_title   (placeholder)
+00:00.00  01_title
 00:04.93  02_cod_refusal
 00:11.13  03_nahi_chahiye
 00:15.93  04_who_pays
-00:19.67  05_95_percent   (placeholder)
+00:19.67  05_95_percent
 00:25.50  06_hurt_the_most
 00:35.60  07_free_option
 00:43.93  08_research_question
@@ -17,10 +17,10 @@ Slide changes (mm:ss from start of video)
 01:55.63  17_finding2   (placeholder)
 02:12.73  18_finding3   (placeholder)
 02:37.53  19_model_holds
-02:40.97  20_who_cancelled   (placeholder)
+02:40.97  20_who_cancelled
 02:49.40  21_cod_riskiest
 03:01.00  22_dont_remove_cod   (placeholder)
-03:10.93  23_serious_buyers   (placeholder)
+03:10.93  23_serious_buyers
 03:18.83  24_thank_you
 
 Total length: 3:31.88
