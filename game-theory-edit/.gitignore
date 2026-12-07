@@ -1,0 +1,4 @@
+# Voice recordings and the rendered video stay local (repo is public)
+recordings/
+out/*.mp4
+build/

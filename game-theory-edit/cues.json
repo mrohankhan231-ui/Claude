@@ -1,0 +1,32 @@
+{
+ "fps": 30,
+ "recordings": ["1.m4a","2.m4a","3.m4a","4.m4a","5.m4a","6.m4a"],
+ "note": "times are seconds from the start of that recording; each recording is placed back-to-back, untrimmed",
+ "cues": [
+  {"slide":"01_title",            "rec":1, "t":0.00},
+  {"slide":"02_cod_refusal",      "rec":1, "t":4.92},
+  {"slide":"03_nahi_chahiye",     "rec":1, "t":11.15},
+  {"slide":"04_who_pays",         "rec":1, "t":15.92},
+  {"slide":"05_95_percent",       "rec":1, "t":19.65},
+  {"slide":"06_hurt_the_most",    "rec":1, "t":25.50},
+  {"slide":"07_free_option",      "rec":2, "t":0.00},
+  {"slide":"08_research_question","rec":2, "t":8.35},
+  {"slide":"09_dataset",          "rec":2, "t":14.95},
+  {"slide":"10_sequential_game",  "rec":3, "t":0.00},
+  {"slide":"11_dont_ship",        "rec":3, "t":13.55},
+  {"slide":"12_ship_accept",      "rec":3, "t":15.98},
+  {"slide":"13_ship_refuse",      "rec":3, "t":21.65},
+  {"slide":"15_finding1",         "rec":4, "t":0.00},
+  {"slide":"16_10x_higher",       "rec":4, "t":14.75},
+  {"slide":"17_finding2",         "rec":4, "t":21.95},
+  {"slide":"18_finding3",         "rec":4, "t":39.05},
+  {"slide":"19_model_holds",      "rec":5, "t":0.00},
+  {"slide":"20_who_cancelled",    "rec":5, "t":3.43},
+  {"slide":"21_cod_riskiest",     "rec":5, "t":11.88},
+  {"slide":"22_dont_remove_cod",  "rec":6, "t":0.00},
+  {"slide":"23_serious_buyers",   "rec":6, "t":9.93},
+  {"slide":"24_thank_you",        "rec":6, "t":17.82}
+ ],
+ "thank_you_ends": {"rec":6, "t":26.85},
+ "hold_after_thank_you": 2.0
+}
