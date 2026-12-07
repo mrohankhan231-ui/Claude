@@ -14,12 +14,12 @@ Slide changes (mm:ss from start of video)
 01:22.33  13_ship_refuse
 01:33.70  15_finding1
 01:48.43  16_10x_higher
-01:55.63  17_finding2   (placeholder)
-02:12.73  18_finding3   (placeholder)
+01:55.63  17_finding2
+02:12.73  18_finding3
 02:37.53  19_model_holds
 02:40.97  20_who_cancelled
 02:49.40  21_cod_riskiest
-03:01.00  22_dont_remove_cod   (placeholder)
+03:01.00  22_dont_remove_cod
 03:10.93  23_serious_buyers
 03:18.83  24_thank_you
 
